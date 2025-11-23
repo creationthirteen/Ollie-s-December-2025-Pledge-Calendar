@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ollie's December 2025 Date Pledges</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fff3e6; padding: 20px; max-width: 500px; margin: auto; }
+  h1 { text-align: center; font-size: 26px; margin-bottom: 10px; }
+  #logo { display: block; margin: 0 auto 10px; max-width: 150px; }
+  #calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 20px; }
+  .day { padding: 12px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; cursor: pointer; position: relative; }
+  .day.blocked { background: #d0e8ff; color: #555; }
+  .icon { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; }
+  #form-section { margin-top: 30px; padding: 15px; background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); display: none; }
+  input[type="email"] { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; }
+  button { padding: 10px 15px; background: #ff6600; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  #confirmation { margin-top: 20px; display: none; padding: 15px; background: #e6ffe6; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<img id="logo" src="ollie_logo.jpg" alt="Ollie Fundraiser Logo">
+<h1>Ollie's December 2025 Pledge Calendar</h1>
+<p>Select a date to pledge and help bring Ollie home! Once selected, an Ollie sticker will mark your chosen date.</p>
+<p>Each date x10 is the amount you donate.</p>
+
+<div id="calendar"></div>
+
+<div id="form-section">
+  <h3>You selected: <span id="selected-date"></span></h3>
+  <p>Please enter your email to confirm your pledge.</p>
+  <input type="email" id="email" placeholder="Your email address" />
+  <button onclick="confirmPledge()">Confirm Pledge</button>
+
+  <h4 style="margin-top:20px;">Payment Options</h4>
+  <p><strong>Bank Transfer:</strong><br>
+  Account Name: Bring Ollie Home<br>
+  Bank: FNB<br>
+  Account Number: 123456789<br>
+  Branch Code: 250655</p>
+
+  <p><strong>BackaBuddy:</strong><br>
+  <a href="https://www.backabuddy.co.za" target="_blank">Click here to donate via BackaBuddy</a></p>
+</div>
+
+<div id="confirmation">Thank you! Your pledge has been submitted. Your date is now reserved. 💙</div>
+
+<script>
+  const calendar = document.getElementById("calendar");
+  const selectedDateDisplay = document.getElementById("selected-date");
+  const formSection = document.getElementById("form-section");
+  const confirmation = document.getElementById("confirmation");
+
+  const blockedDates = [];
+  const daysInMonth = 31;
+
+  for (let i = 1; i <= daysInMonth; i++) {
+    const div = document.createElement("div");
+    div.className = "day";
+    div.textContent = i;
+    div.onclick = () => selectDate(i, div);
+    calendar.appendChild(div);
+  }
+
+  function selectDate(day, div) {
+    if (blockedDates.includes(day)) {
+      alert('This date is already taken!');
+      return;
+    }
+
+    document.querySelectorAll('.day').forEach(d => d.classList.remove('blocked'));
+    document.querySelectorAll('.icon').forEach(el => el.remove());
+
+    div.classList.add("blocked");
+
+    const img = document.createElement('img');
+    img.src = 'ollie_sticker.png';
+    img.className = 'icon';
+    div.appendChild(img);
+
+    selectedDateDisplay.textContent = `December ${day}, 2025`;
+    formSection.style.display = "block";
+    confirmation.style.display = "none";
+
+    blockedDates.push(day);
+  }
+
+  function confirmPledge() {
+    const email = document.getElementById("email").value;
+    if (!email) {
+      alert("Please enter your email.");
+      return;
+    }
+    confirmation.style.display = "block";
+    document.getElementById("email").value = '';
+  }
+</script>
+
+</body>
+</html>
